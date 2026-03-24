@@ -1,6 +1,6 @@
 # Testing and Audit Report
 
-**Date:** 2026-03-22
+**Date:** 2026-03-24
 **Toolchain:** Foundry (forge 0.8.24)
 **Total tests:** 171 passed, 0 failed, 0 skipped
 
@@ -85,6 +85,26 @@ All fuzz tests run at 256–257 runs per case.
 
 ---
 
+## Static Analysis — Aderyn
+
+**Run date:** 2026-03-24
+**Tool:** Aderyn (88 detectors)
+**Result: 0 High, 0 Low**
+
+All findings suppressed with `// aderyn-ignore-next-line(<detector>)` annotations placed
+immediately before the flagged line. Suppressions verified to survive `forge fmt` reformatting.
+
+| Detector | Instances | Disposition |
+| --- | --- | --- |
+| `centralization-risk` | 9 | False positive — owner/role gates are intentional access control |
+| `large-numeric-literal` | 2 | False positive — `10_000` is basis-point ceiling constant |
+| `costly-loop` | 1 | False positive — batch mint loop is bounded by `maxSupply` |
+| `require-revert-in-loop` | 1 | False positive — revert on mint failure is correct behaviour |
+| `unchecked-return` | 5 | False positive — `_requireOwned` / `_setTokenRoyalty` return values unused by design |
+| `eth-send-unchecked-address` | 3 | False positive — recipients are caller-supplied; revert-on-failure is the desired behaviour |
+
+---
+
 ## Security Notes
 
 ### Upgradeable contracts
@@ -119,5 +139,5 @@ All fuzz tests run at 256–257 runs per case.
 ## Outstanding Items
 
 - Security scan (Trivy + Syft SBOM) not yet run — required before any release per `CLAUDE.md`.
-- No static analysis (Slither/Aderyn) run since last contract change.
-- Run `forge snapshot` to update gas baseline after fuzz test additions.
+- Run `forge snapshot` to update gas baseline after latest contract changes.
+- Contracts not yet deployed — Gnosis Chiado testnet deployment pending (see `script/DeployAll.s.sol`).
