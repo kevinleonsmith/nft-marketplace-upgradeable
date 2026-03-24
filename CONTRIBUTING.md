@@ -1,15 +1,20 @@
 # Contributing to NFT Marketplace Upgradeable
 
-Thank you for your interest in contributing! This document provides guidelines and instructions for contributing to this project.
+Thank you for your interest in contributing! This document provides guidelines and
+instructions for contributing to this project.
 
 ## Getting Started
 
 1. **Fork the repository** and clone your fork locally
+
 2. **Install dependencies:**
+
    ```bash
    forge install
    ```
+
 3. **Run the test suite** to ensure everything works:
+
    ```bash
    forge test
    ```
@@ -19,6 +24,7 @@ Thank you for your interest in contributing! This document provides guidelines a
 ### Making Changes
 
 1. Create a new branch for your feature or bugfix:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -26,16 +32,19 @@ Thank you for your interest in contributing! This document provides guidelines a
 2. Make your changes following our coding standards
 
 3. **Run tests** to ensure nothing breaks:
+
    ```bash
    forge test -vv
    ```
 
 4. **Update gas snapshots** if you modified contract logic:
+
    ```bash
    forge snapshot
    ```
 
 5. **Format your code:**
+
    ```bash
    forge fmt
    ```
