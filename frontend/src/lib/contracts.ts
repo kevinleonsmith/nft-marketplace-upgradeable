@@ -1,5 +1,5 @@
 // Contract addresses — fill these in after running:
-//   forge script script/DeployUpgradeable.s.sol --rpc-url http://127.0.0.1:8545 --broadcast
+//   forge script script/DeployUpgradeable.s.sol --rpc-url chiado --broadcast
 //
 // Then set them in frontend/.env.local:
 //   NEXT_PUBLIC_SIMPLE_NFT=0x...

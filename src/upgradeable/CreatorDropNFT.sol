@@ -114,8 +114,7 @@ contract CreatorDropNFT is
     {
         require(recipients.length == uris.length, "length mismatch");
         tokenIds = new uint256[](recipients.length);
-        // aderyn-ignore-next-line(costly-loop)
-        // aderyn-ignore-next-line(require-revert-in-loop)
+        // aderyn-ignore-next-line(costly-loop,require-revert-in-loop)
         for (uint256 i = 0; i < recipients.length; i++) {
             tokenIds[i] = _mintToken(recipients[i], uris[i], true);
         }

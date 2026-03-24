@@ -92,10 +92,10 @@ contract MultiArtistRoyaltyNFT is
     /// @param royaltyBps  Royalty in basis points for this token.
     function mintWithRoyalty(address to, string memory uri, address artist, uint96 royaltyBps)
         external
+        // aderyn-ignore-next-line(centralization-risk)
         onlyOwner
         returns (uint256)
     {
-        // aderyn-ignore(centralization-risk)
         if (royaltyBps > MAX_BPS) revert InvalidRoyaltyBps();
 
         uint256 tokenId = _nextTokenId++;
@@ -111,8 +111,8 @@ contract MultiArtistRoyaltyNFT is
     // ──────────── Royalty management ────────────────────────────
 
     /// @notice Override royalty for an existing token.
+    // aderyn-ignore-next-line(centralization-risk)
     function setTokenRoyalty(uint256 tokenId, address receiver, uint96 feeBps) external onlyOwner {
-        // aderyn-ignore(centralization-risk)
         if (feeBps > MAX_BPS) revert InvalidRoyaltyBps();
         // aderyn-ignore-next-line(unchecked-return)
         _requireOwned(tokenId);
