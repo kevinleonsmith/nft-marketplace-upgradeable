@@ -59,6 +59,7 @@ contract SimpleNFTTest is Test {
 
     function testFuzzMinting(address recipient, string memory uri) public {
         vm.assume(recipient != address(0));
+        vm.assume(recipient.code.length == 0);
 
         uint256 tokenId = nft.safeMint(recipient, uri);
         assertEq(nft.ownerOf(tokenId), recipient);

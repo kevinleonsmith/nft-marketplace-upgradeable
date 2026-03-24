@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+// Author: Kevin Leon Smith
+// Last Updated: March 12, 2026
 // aderyn-ignore-next-line(push-zero-opcode)
 pragma solidity 0.8.24;
 
@@ -17,7 +19,7 @@ contract SimpleNFT is ERC721, ERC721URIStorage, Ownable {
         // aderyn-ignore-next-line(centralization-risk)
         onlyOwner
         returns (uint256)
-    {  
+    {
         uint256 tokenId = _nextTokenId++;
         _safeMint(to, tokenId);
         _setTokenURI(tokenId, uri);
@@ -25,21 +27,11 @@ contract SimpleNFT is ERC721, ERC721URIStorage, Ownable {
     }
 
     // The following functions are overrides required by Solidity.
-    function tokenURI(uint256 tokenId)
-        public
-        view
-        override(ERC721, ERC721URIStorage)
-        returns (string memory)
-    {
+    function tokenURI(uint256 tokenId) public view override(ERC721, ERC721URIStorage) returns (string memory) {
         return super.tokenURI(tokenId);
     }
 
-    function supportsInterface(bytes4 interfaceId)
-        public
-        view
-        override(ERC721, ERC721URIStorage)
-        returns (bool)
-    {
+    function supportsInterface(bytes4 interfaceId) public view override(ERC721, ERC721URIStorage) returns (bool) {
         return super.supportsInterface(interfaceId);
     }
 }

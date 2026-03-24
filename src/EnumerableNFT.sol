@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+// Author: Kevin Leon Smith
+// Last Updated: March 12, 2026
 // aderyn-ignore-next-line(push-zero-opcode)
 pragma solidity 0.8.24;
 
@@ -29,12 +31,7 @@ contract EnumerableNFT is ERC721, ERC721Enumerable, ERC721URIStorage, Ownable {
     }
 
     // The following functions are overrides required by Solidity.
-    function tokenURI(uint256 tokenId)
-        public
-        view
-        override(ERC721, ERC721URIStorage)
-        returns (string memory)
-    {
+    function tokenURI(uint256 tokenId) public view override(ERC721, ERC721URIStorage) returns (string memory) {
         return super.tokenURI(tokenId);
     }
 
@@ -55,10 +52,7 @@ contract EnumerableNFT is ERC721, ERC721Enumerable, ERC721URIStorage, Ownable {
         return super._update(to, tokenId, auth);
     }
 
-    function _increaseBalance(address account, uint128 value)
-        internal
-        override(ERC721, ERC721Enumerable)
-    {
+    function _increaseBalance(address account, uint128 value) internal override(ERC721, ERC721Enumerable) {
         super._increaseBalance(account, value);
     }
 }

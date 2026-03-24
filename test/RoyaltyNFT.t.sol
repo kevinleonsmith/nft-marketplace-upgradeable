@@ -2,13 +2,12 @@
 pragma solidity 0.8.24;
 
 import "forge-std/Test.sol";
-import {RoyaltyNFT} from "../src/RoyaltyNFT.sol";   
+import {RoyaltyNFT} from "../src/RoyaltyNFT.sol";
 
 contract RoyaltyNFTTest is Test {
     RoyaltyNFT public nft;
     address public owner;
     address public user1 = makeAddr("user1");
-    
 
     function setUp() public {
         owner = address(this);
@@ -21,7 +20,7 @@ contract RoyaltyNFTTest is Test {
 
         (address receiver, uint256 royaltyAmount) = nft.royaltyInfo(tokenId, salePrice);
         assertEq(receiver, owner);
-        assertEq(royaltyAmount, 0.05 ether); // 5% royalty check 
+        assertEq(royaltyAmount, 0.05 ether); // 5% royalty check
     }
 }
 

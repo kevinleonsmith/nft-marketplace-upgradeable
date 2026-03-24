@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+// Author: Kevin Leon Smith
+// Last Updated: March 12, 2026
 // aderyn-ignore-next-line(push-zero-opcode)
 pragma solidity 0.8.24;
 
@@ -28,14 +30,10 @@ contract RoyaltyNFT is ERC721, ERC721URIStorage, ERC2981, Ownable {
         return tokenId;
     }
 
-    function tokenURI(uint256 tokenId)
-        public
-        view
-        override(ERC721, ERC721URIStorage)
-        returns (string memory)
-    {
+    function tokenURI(uint256 tokenId) public view override(ERC721, ERC721URIStorage) returns (string memory) {
         return super.tokenURI(tokenId);
     }
+
     function supportsInterface(bytes4 interfaceId)
         public
         view
